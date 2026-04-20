@@ -1,0 +1,13 @@
+.form-card {
+  max-width: 720px;
+}
+
+.form-control {
+  height: 46px;
+  border-radius: 10px;
+}
+
+.btn {
+  min-width: 130px;
+  border-radius: 10px;
+}

@@ -1,0 +1,96 @@
+<div class="container-fluid px-0">
+  <div class="mb-4">
+    <h2 class="fw-bold mb-1">Edit Product</h2>
+    <p class="text-muted mb-0">Update product details.</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="isLoading" class="text-center py-5">
+    Loading...
+  </div>
+
+  <div *ngIf="!isLoading" class="card border-0 shadow-sm form-card">
+    <div class="card-body">
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="mb-3">
+          <label class="form-label">Product Code</label>
+          <input type="text" class="form-control" [value]="product.productCode" readonly />
+          <div class="form-text">Product code is system-generated and cannot be changed.</div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label d-block">Current Image</label>
+
+          <div class="image-preview-wrapper mb-3" *ngIf="previewImageUrl; else noImageTemplate">
+            <img
+              [src]="previewImageUrl"
+              alt="Product image preview"
+              class="image-preview"
+            />
+          </div>
+
+          <ng-template #noImageTemplate>
+            <div class="image-preview-placeholder mb-3">
+              <span>No image available</span>
+            </div>
+          </ng-template>
+
+          <label class="form-label">Replace Image</label>
+          <input
+            type="file"
+            class="form-control"
+            accept="image/*"
+            (change)="onFileSelected($event)"
+          />
+          <div class="form-text">
+            Select a new image only if you want to replace the current one.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Product Name</label>
+          <input type="text" class="form-control" formControlName="name" />
+          <div class="text-danger small mt-1" *ngIf="form.get('name')?.touched && form.get('name')?.invalid">
+            Product name is required.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <textarea rows="3" class="form-control" formControlName="description"></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Price</label>
+          <input type="number" step="0.01" class="form-control" formControlName="price" />
+          <div class="text-danger small mt-1" *ngIf="form.get('price')?.touched && form.get('price')?.invalid">
+            Price must be valid and non-negative.
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">Category</label>
+          <select class="form-select" formControlName="categoryId">
+            <option value="">Select category</option>
+            <option *ngFor="let category of categories" [value]="category.categoryId">
+              {{ category.name }}
+            </option>
+          </select>
+          <div class="text-danger small mt-1" *ngIf="form.get('categoryId')?.touched && form.get('categoryId')?.invalid">
+            Category is required.
+          </div>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap">
+          <button type="submit" class="btn btn-primary" [disabled]="isSubmitting">
+            {{ isSubmitting ? 'Saving...' : 'Update Product' }}
+          </button>
+          <a routerLink="/products" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

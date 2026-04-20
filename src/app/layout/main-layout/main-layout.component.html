@@ -1,0 +1,20 @@
+<div class="app-shell">
+  <div
+    class="mobile-overlay"
+    *ngIf="isMobileMenuOpen"
+    (click)="closeMobileMenu()">
+  </div>
+
+  <app-sidebar
+    [isMobileOpen]="isMobileMenuOpen"
+    (click)="closeMobileMenu()">
+  </app-sidebar>
+
+  <div class="app-content">
+    <app-topbar (menuClick)="toggleMobileMenu()"></app-topbar>
+
+    <main class="page-content" (click)="closeMobileMenu()">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

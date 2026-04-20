@@ -1,0 +1,95 @@
+table th,
+table td {
+  vertical-align: middle;
+}
+
+.product-card {
+  border-radius: 16px;
+}
+
+.product-card .label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #6c757d;
+  letter-spacing: 0.5px;
+}
+
+.product-card .value {
+  font-size: 0.95rem;
+  color: #212529;
+}
+
+table th,
+table td {
+  vertical-align: middle;
+}
+
+.product-card {
+  border-radius: 16px;
+}
+
+.product-card .label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #6c757d;
+  letter-spacing: 0.5px;
+}
+
+.product-card .value {
+  font-size: 0.95rem;
+  color: #212529;
+}
+
+.product-image-wrapper {
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #f1f3f5;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-image-placeholder {
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  background-color: #f1f3f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.desktop-thumb-wrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #f1f3f5;
+}
+
+.desktop-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.desktop-thumb-placeholder {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  background-color: #f1f3f5;
+  color: #6c757d;
+  font-size: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4px;
+}

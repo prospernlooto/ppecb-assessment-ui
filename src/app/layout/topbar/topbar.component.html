@@ -1,0 +1,26 @@
+<header class="topbar">
+  <div class="topbar-title-group">
+    <button
+      type="button"
+      class="btn btn-outline-secondary btn-sm mobile-menu-btn"
+      (click)="toggleMenu()">
+      ☰
+    </button>
+
+    <div class="topbar-title">
+      <h5 class="mb-1 fw-bold">Management Portal</h5>
+      <div class="text-muted small">Manage categories and products securely</div>
+    </div>
+  </div>
+
+  <div class="topbar-actions">
+    <div class="user-info">
+      <div class="small text-muted">Signed in as</div>
+      <div class="fw-semibold">{{ email }}</div>
+    </div>
+
+    <button type="button" class="btn btn-outline-danger btn-sm" (click)="logout()">
+      Logout
+    </button>
+  </div>
+</header>

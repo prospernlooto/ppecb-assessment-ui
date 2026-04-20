@@ -1,0 +1,38 @@
+.app-shell {
+  min-height: 100vh;
+  background-color: #f5f7fb;
+}
+
+.app-content {
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page-content {
+  flex: 1;
+  padding: 24px;
+}
+
+.mobile-overlay {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .app-content {
+    margin-left: 0;
+  }
+
+  .page-content {
+    padding: 16px;
+  }
+
+  .mobile-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 1040;
+  }
+}

@@ -1,0 +1,59 @@
+<div class="auth-page d-flex align-items-center justify-content-center min-vh-100">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-5">
+        <div class="card shadow border-0 auth-card">
+          <div class="card-body p-4 p-md-5">
+            <div class="text-center mb-4">
+              <h2 class="fw-bold mb-2">Create account</h2>
+              <p class="text-muted mb-0">Register to start managing your data securely</p>
+            </div>
+
+            <div *ngIf="errorMessage" class="alert alert-danger">
+              {{ errorMessage }}
+            </div>
+
+            <div *ngIf="successMessage" class="alert alert-success">
+              {{ successMessage }}
+            </div>
+
+            <form [formGroup]="form" (ngSubmit)="submit()">
+              <div class="mb-3">
+                <label class="form-label">Email address</label>
+                <input type="email" class="form-control" formControlName="email" />
+                <div class="text-danger small mt-1" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+                  Enter a valid email address.
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" formControlName="password" />
+                <div class="text-danger small mt-1" *ngIf="form.get('password')?.touched && form.get('password')?.invalid">
+                  Password must be at least 6 characters.
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label">Confirm password</label>
+                <input type="password" class="form-control" formControlName="confirmPassword" />
+                <div class="text-danger small mt-1" *ngIf="form.get('confirmPassword')?.touched && form.get('confirmPassword')?.invalid">
+                  Confirm password is required.
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100" [disabled]="isSubmitting">
+                {{ isSubmitting ? 'Creating account...' : 'Create account' }}
+              </button>
+            </form>
+
+            <div class="text-center mt-4">
+              <span class="text-muted">Already have an account?</span>
+              <a routerLink="/auth/login" class="ms-2 text-decoration-none fw-semibold">Sign in</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

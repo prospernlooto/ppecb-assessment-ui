@@ -1,0 +1,22 @@
+<aside class="sidebar" [class.mobile-open]="isMobileOpen">
+  <div class="d-flex justify-content-between align-items-start mb-3">
+    <div class="sidebar-brand mb-0">
+      <div class="brand-title">PPECB Admin</div>
+      <div class="brand-subtitle">Prosper Nlooto</div>
+    </div>
+  </div>
+
+  <nav class="nav flex-column sidebar-nav">
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+      Dashboard
+    </a>
+
+    <a routerLink="/categories" routerLinkActive="active" class="nav-link">
+      Categories
+    </a>
+
+    <a routerLink="/products" routerLinkActive="active" class="nav-link">
+      Products
+    </a>
+  </nav>
+</aside>
